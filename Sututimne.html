@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anh xin lỗi em ❤️</title>
+  <style>
+    :root{
+      --bg: #fff5f7;
+      --card: #ffffff;
+      --primary: #e11d48; /* rose-600 */
+      --text: #111827;
+      --muted: #6b7280;
+      --btn: #f43f5e; /* rose-500 */
+      --btn-hover: #fb7185; /* rose-400 */
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius: 22px;
+    }
+    *{box-sizing: border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 70% -10%, #ffe4e6 0%, rgba(255,228,230,0) 60%), var(--bg);
+      color: var(--text);
+      min-height:100dvh; display:grid; place-items:center;
+    }
+    .wrap{ width:min(960px, 92vw); }
+    .card{
+      position:relative; background:var(--card); border-radius:var(--radius);
+      box-shadow: var(--shadow); overflow:hidden;
+      padding: clamp(20px, 4vw, 40px);
+    }
+    .hearts-bg{
+      position:absolute; inset:0; pointer-events:none; opacity:.08;
+      background:
+        radial-gradient(circle at 20% 20%, #e11d48 0 12px, transparent 13px),
+        radial-gradient(circle at 70% 30%, #fb7185 0 10px, transparent 11px),
+        radial-gradient(circle at 40% 70%, #f43f5e 0 14px, transparent 15px),
+        radial-gradient(circle at 85% 75%, #be123c 0 10px, transparent 11px);
+      filter: blur(1px);
+    }
+    h1{
+      margin:0 0 6px; font-size: clamp(28px, 4vw, 44px); line-height:1.1;
+    }
+    .subtitle{ color:var(--muted); margin:0 0 20px; font-size: clamp(14px, 2.2vw, 18px); }
+    .note{
+      background:#fff1f2; border:1px solid #ffe4e6; color:#9f1239; padding:12px 14px; border-radius:14px; display:inline-flex; gap:10px; align-items:center; margin:6px 0 22px;
+    }
+    .note svg{ width:18px; height:18px; }
+
+    .question{ font-size: clamp(18px, 2.6vw, 22px); font-weight:600; margin: 6px 0 18px; }
+
+    .playground{ 
+      position:relative; 
+      border: 1px dashed #fecdd3; 
+      border-radius: 18px; 
+      padding: 18px; 
+      height: clamp(220px, 36vw, 300px);
+      overflow:hidden; background: #fff7f9;
+    }
+
+    .btn-area{ position:relative; width:100%; height:100%; }
+
+    button{
+      border:0; cursor:pointer; border-radius:999px; padding:12px 20px; font-weight:700; font-size:16px; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      box-shadow: 0 6px 16px rgba(244,63,94,.35);
+    }
+    .yes{ background: var(--btn); color:#fff; }
+    .yes:hover{ background: var(--btn-hover); transform: translateY(-1px); }
+    .no{
+      position:absolute; inset:auto; background:#ffffff; color:#e11d48; border:2px solid #fecdd3; box-shadow: 0 6px 16px rgba(255, 182, 193, .45);
+      padding:10px 18px;
+    }
+
+    .footer{ color:var(--muted); font-size:13px; margin-top:10px; text-align:center; }
+
+    /* modal */
+    .modal{
+      position: fixed; inset:0; display:none; place-items:center; background:rgba(17,24,39,.5);
+    }
+    .modal.open{ display:grid; }
+    .modal-card{
+      background:#fff; border-radius:20px; padding:26px; width:min(520px, 90vw); text-align:center; box-shadow: var(--shadow);
+    }
+    .big-heart{ font-size:52px; line-height:1; }
+
+    /* floating hearts animation */
+    .float-heart{ position: fixed; pointer-events:none; font-size:20px; animation: floatUp 1.8s ease-out forwards; }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) scale(1); opacity:1 }
+      80%{ transform: translateY(-120px) scale(1.2); opacity:.8 }
+      100%{ transform: translateY(-160px) scale(1.25); opacity:0 }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="hearts-bg" aria-hidden="true"></div>
+      <h1>Anh ý bik bik lỗi rùi ạ. Anh ý sắp xếp lại thời gian dành nhiều thời gian hơn cho gái iu nha nha.</h1>
+      <p class="subtitle">Tối mai, anh ý đưa gái iu đi chơi nè</p>
+
+      <div class="note" role="status">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10ZM11 7h2v7h-2V7Zm1 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+        <span>Nút <b>“Không”</b> hơi khó bấm… vì anh không muốn nhận câu trả lời đó 😅</span>
+      </div>
+
+      <p class="question">Em tha lỗi cho anh nhé?</p>
+
+      <div class="playground" id="playground">
+        <div class="btn-area" id="btnArea">
+          <button class="yes" id="yesBtn" type="button">Có 💗</button>
+          <button class="no" id="noBtn" type="button" aria-label="Không">Không ❌</button>
+        </div>
+      </div>
+
+      <p class="footer">Gửi đến em bằng cả trái tim của anh.</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="big-heart">🥹❤️</div>
+      <h2 style="margin:10px 0 6px">Hì!</h2>
+      <p>Um um đưa gái iu đi chơi nha nha? 🍰</p>
+      <div style="margin-top:16px">
+        <button class="yes" id="closeModal" type="button">OK nè!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const area = document.getElementById('btnArea');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+
+    // Initial layout: place YES center, NO somewhere nearby
+    function layoutInit(){
+      const areaRect = area.getBoundingClientRect();
+      // Center YES
+      yesBtn.style.position = 'absolute';
+      const yesX = areaRect.width/2 - yesBtn.offsetWidth - 8; // leave room for No
+      const yesY = areaRect.height/2 - yesBtn.offsetHeight/2;
+      yesBtn.style.left = yesX + 'px';
+      yesBtn.style.top = yesY + 'px';
+      // Place NO to the right initially
+      noBtn.style.left = (yesX + yesBtn.offsetWidth + 18) + 'px';
+      noBtn.style.top = yesY + 'px';
+    }
+
+    // Move the "No" button to a random position within the playground
+    function moveNo(){
+      const pad = 4; // safe padding
+      const areaRect = area.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+      const noW = noBtn.offsetWidth;
+      const noH = noBtn.offsetHeight;
+
+      // Compute bounds so the button stays fully visible
+      const maxX = areaRect.width - noW - pad;
+      const maxY = areaRect.height - noH - pad;
+
+      // Try a few times to avoid overlapping the YES button
+      let x, y; let tries = 0;
+      do{
+        x = pad + Math.random() * (maxX - pad);
+        y = pad + Math.random() * (maxY - pad);
+        tries++;
+      } while(tries < 30 && overlapsYes(x, y, noW, noH, yesRect, areaRect));
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function overlapsYes(x, y, w, h, yesRect, areaRect){
+      const yesX = yesRect.left - areaRect.left;
+      const yesY = yesRect.top - areaRect.top;
+      const buffer = 24; // keep some distance
+      return !(x + w + buffer < yesX || x - buffer > yesX + yesRect.width || y + h + buffer < yesY || y - buffer > yesY + yesRect.height);
+    }
+
+    // Evade on hover / focus / mousedown (for touch)
+    const evadeEvents = ['mouseenter','mouseover','focus','touchstart','mousedown'];
+    evadeEvents.forEach(ev => noBtn.addEventListener(ev, moveNo, {passive:true}));
+
+    // Also move periodically to make it playful on mobile-only devices
+    let jiggle = setInterval(moveNo, 2500);
+
+    // YES action: show modal + sprinkle hearts
+    yesBtn.addEventListener('click', () => {
+      modal.classList.add('open');
+      burstHearts();
+    });
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+
+    // Simple floating hearts effect
+    function burstHearts(){
+      const emojis = ['❤️','💖','💗','💓','💕','🩷'];
+      for(let i=0;i<24;i++){
+        const span = document.createElement('span');
+        span.className = 'float-heart';
+        span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        span.style.left = (window.innerWidth/2 + (Math.random()*160 - 80)) + 'px';
+        span.style.top = (window.innerHeight/2 + (Math.random()*40 - 20)) + 'px';
+        document.body.appendChild(span);
+        setTimeout(()=> span.remove(), 1800);
+      }
+    }
+
+    // Relayout on start and when window resizes
+    window.addEventListener('load', layoutInit);
+    window.addEventListener('resize', () => {
+      // reset transforms so we can compute clean bounds
+      noBtn.style.transform = 'translate(0,0)';
+      layoutInit();
+      moveNo();
+    });
+
+    // First playful move after layout
+    setTimeout(moveNo, 600);
+  </script>
+</body>
+</html>
